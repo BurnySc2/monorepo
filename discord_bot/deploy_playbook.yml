@@ -1,7 +1,7 @@
 ---
 # Execute with
 # yamllint disable-line rule:line-length
-# ansible-playbook deploy_playbook.yml -i ../ansible/hosts -i /home/burny/syncthing/secrets/ansible_secrets/.ansible_secrets
+# ansible-playbook deploy_playbook.yml -i ../ansible/inventory/hosts -i /home/burny/syncthing/secrets/ansible_secrets/.ansible_secrets
 # yamllint enable rule:line-length
 - name: Create service
   hosts: prodesk
