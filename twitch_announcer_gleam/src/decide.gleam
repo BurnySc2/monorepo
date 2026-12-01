@@ -149,18 +149,6 @@ fn to_announce_entry(row: DbRow, info: StreamInfo) -> AnnounceInfo {
   )
 }
 
-fn distinct_rows(rows: List(DbRow)) -> List(DbRow) {
-  let #(deduped_rev, _) =
-    list.fold(rows, #([], dict.new()), fn(acc, row) {
-      let #(deduped, seen) = acc
-      case dict.has_key(seen, row.twitch_name) {
-        True -> acc
-        False -> #([row, ..deduped], dict.insert(seen, row.twitch_name, Nil))
-      }
-    })
-  list.reverse(deduped_rev)
-}
-
 pub fn decide(
   rows: List(DbRow),
   infos: List(StreamInfo),
@@ -170,7 +158,7 @@ pub fn decide(
   let by_name =
     dict.from_list(list.map(infos, fn(info) { #(info.username, info) }))
   let joined =
-    list.filter_map(distinct_rows(rows), fn(row) {
+    list.filter_map(rows, fn(row) {
       case dict.get(by_name, row.twitch_name) {
         Ok(info) -> Ok(#(row, info))
         Error(_) -> Error(Nil)
@@ -199,8 +187,8 @@ pub fn decide(
       }
       #(online, offline, to_announce)
     })
-  let online = list.reverse(online_rev)
-  let offline = list.reverse(offline_rev)
+  let online = list.unique(list.reverse(online_rev))
+  let offline = list.unique(list.reverse(offline_rev))
   let to_announce = list.reverse(to_announce_rev)
   let announced = list.unique(list.map(to_announce, fn(a) { a.username }))
   #(announced, online, offline, to_announce)

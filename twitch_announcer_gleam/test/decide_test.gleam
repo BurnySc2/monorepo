@@ -230,16 +230,17 @@ pub fn grace_boundary_equal_announces_test() {
 }
 
 pub fn invalid_last_seen_and_duplicate_rows_announce_test() {
+  let row_a = db_row("alice", "offline", "junk")
+  let row_b = decide.DbRow(..row_a, discord_webhook: "https://hooks.example/2")
   let result =
-    decide.decide(
-      [db_row("alice", "offline", "junk"), db_row("alice", "offline", "junk")],
-      [live_info("alice")],
-      1_736_133_412,
-      1800,
-    )
+    decide.decide([row_a, row_b], [live_info("alice")], 1_736_133_412, 1800)
   should.equal(result.0, ["alice"])
   should.equal(result.1, ["alice"])
-  should.equal(list.length(result.3), 1)
+  should.equal(list.length(result.3), 2)
+  should.equal(list.map(result.3, fn(a) { a.webhook_url }), [
+    "https://hooks.example/1",
+    "https://hooks.example/2",
+  ])
 }
 
 // Postgres vectors.
