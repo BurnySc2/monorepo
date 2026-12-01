@@ -1,6 +1,6 @@
 ---
 # Run as root (user/group creation + writes under /home/<user> need root):
-# ansible-playbook deploy_playbook.yml -i ../ansible/hosts
+# ansible-playbook deploy_playbook.yml -i ../ansible/inventory/hosts
 # Local .env.server must exist with STAGE=PROD.
 - name: Create service
   hosts: contabo2
