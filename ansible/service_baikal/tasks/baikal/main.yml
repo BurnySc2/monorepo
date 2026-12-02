@@ -41,8 +41,8 @@
   ansible.builtin.file:
     path: '{{ item }}'
     state: directory
-    owner: '{{ USER_ID.stdout }}'
-    group: '{{ GROUP_ID.stdout }}'
+    owner: '101'
+    group: '101'
     mode: '0750'
   loop:
     - /home/{{ baikal_username }}/config
