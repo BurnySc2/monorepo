@@ -71,5 +71,3 @@
         state: present
         recreate: always
         remove_orphans: true
-        state: present
-        recreate: always
