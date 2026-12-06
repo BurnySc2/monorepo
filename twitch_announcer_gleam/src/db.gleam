@@ -56,7 +56,7 @@ pub fn mark_status(
       case kind {
         Announced -> sql.mark_announced(conn.pool, at, names)
         Online -> sql.mark_online(conn.pool, at, names)
-        Offline -> sql.mark_offline(conn.pool, names)
+        Offline -> sql.mark_offline(conn.pool, at, names)
       }
       |> result.map(fn(_) { Nil })
       |> result.map_error(query_error)

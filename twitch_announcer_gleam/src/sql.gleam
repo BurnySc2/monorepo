@@ -71,7 +71,7 @@ pub fn mark_announced(
 ) -> Result(pog.Returned(Nil), pog.QueryError) {
   let decoder = decode.map(decode.dynamic, fn(_) { Nil })
 
-  "UPDATE stream_announcer_streams SET announced_at = $1, status = 'online', last_seen_online = $1 WHERE twitch_name = ANY($2);
+  "UPDATE stream_announcer_streams SET announced_at = $1, status = 'online', last_seen_online = $1 WHERE twitch_name = ANY($2) AND enabled IS TRUE;
 "
   |> pog.query
   |> pog.parameter(pog.timestamp(last_seen_online))
@@ -88,14 +88,16 @@ pub fn mark_announced(
 ///
 pub fn mark_offline(
   db: pog.Connection,
-  arg_1: List(String),
+  last_seen_online: Timestamp,
+  arg_2: List(String),
 ) -> Result(pog.Returned(Nil), pog.QueryError) {
   let decoder = decode.map(decode.dynamic, fn(_) { Nil })
 
-  "UPDATE stream_announcer_streams SET status = 'offline' WHERE twitch_name = ANY($1);
+  "UPDATE stream_announcer_streams SET status = 'offline', last_seen_online = $1 WHERE twitch_name = ANY($2) AND enabled IS TRUE;
 "
   |> pog.query
-  |> pog.parameter(pog.array(fn(value) { pog.text(value) }, arg_1))
+  |> pog.parameter(pog.timestamp(last_seen_online))
+  |> pog.parameter(pog.array(fn(value) { pog.text(value) }, arg_2))
   |> pog.returning(decoder)
   |> pog.execute(db)
 }
@@ -113,7 +115,7 @@ pub fn mark_online(
 ) -> Result(pog.Returned(Nil), pog.QueryError) {
   let decoder = decode.map(decode.dynamic, fn(_) { Nil })
 
-  "UPDATE stream_announcer_streams SET status = 'online', last_seen_online = $1 WHERE twitch_name = ANY($2);
+  "UPDATE stream_announcer_streams SET status = 'online', last_seen_online = $1 WHERE twitch_name = ANY($2) AND enabled IS TRUE;
 "
   |> pog.query
   |> pog.parameter(pog.timestamp(last_seen_online))

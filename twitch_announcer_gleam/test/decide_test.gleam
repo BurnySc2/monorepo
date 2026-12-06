@@ -62,6 +62,7 @@ pub fn offline_to_online_announces_test() {
   ])
 }
 
+// WHY grace reachable: mark_offline writes last_seen_online=at so offline rows carry recent stamps in prod
 pub fn recent_seen_suppresses_announce_but_marks_online_test() {
   let result =
     decide.decide(
@@ -74,6 +75,18 @@ pub fn recent_seen_suppresses_announce_but_marks_online_test() {
   should.equal(result.1, ["alice"])
   should.equal(result.2, [])
   should.equal(result.3, [])
+}
+
+// WHY window-restart: offline write stamps last_seen_online=at so immediate relive stays quiet
+pub fn offline_write_restarts_grace_window_test() {
+  let result =
+    decide.decide(
+      [db_row("alice", "offline", "2025-01-06 03:16:52")],
+      [live_info("alice")],
+      1_736_133_412,
+      1800,
+    )
+  should.equal(result, #([], ["alice"], [], []))
 }
 
 pub fn online_to_offline_test() {
@@ -112,6 +125,7 @@ pub fn unknown_name_skipped_test() {
   should.equal(result, #([], [], [], []))
 }
 
+// WHY empty means never-written: mark_offline always stamps last_seen_online so "" predates first offline write
 pub fn empty_last_seen_falls_back_to_announce_test() {
   let result =
     decide.decide(

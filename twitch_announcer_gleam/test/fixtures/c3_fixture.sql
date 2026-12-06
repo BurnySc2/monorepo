@@ -15,4 +15,5 @@ INSERT INTO stream_announcer_streams
   (id, twitch_name, discord_webhook, announce_message, announced_at, status, last_seen_online, enabled)
 VALUES
   (9001, 'c3_smoke_alice', 'https://example.invalid/c3', '@here alice live', '1970-01-01 00:00:00', 'offline', '1970-01-01 00:00:00', TRUE),
-  (9002, 'c3_smoke_disabled', 'https://example.invalid/c3', '@here bob live', '1970-01-01 00:00:00', 'offline', '1970-01-01 00:00:00', FALSE);
+  (9002, 'c3_smoke_disabled', 'https://example.invalid/c3', '@here bob live', '1970-01-01 00:00:00', 'offline', '1970-01-01 00:00:00', FALSE),
+  (9003, 'c3_smoke_flap', 'https://example.invalid/c3', '@here flap live', '1970-01-01 00:00:00', 'offline', '1970-01-01 00:00:00', TRUE);
