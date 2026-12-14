@@ -59,7 +59,7 @@
     mode: '0750'
   loop:
     - /home/{{ pinchflat_username }}/config
-    - /media/ssd480/pinchflat/downloads
+    - /media/ssd250/pinchflat/downloads
 
 - name: Template docker-compose.yml file
   ansible.builtin.template:

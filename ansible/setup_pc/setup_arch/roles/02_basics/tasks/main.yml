@@ -60,10 +60,10 @@
     opts: noatime
     state: mounted
   become: true
-- name: Mount 250gb ssd
+- name: Mount 480gb ssd
   ansible.posix.mount:
-    path: /media/ssd250
-    src: UUID=65320794-cac4-47c9-bfba-d51f87688ee8
+    path: /media/ssd480
+    src: UUID=cdc98894-8eb6-4239-a639-424fa9009b9f
     fstype: ext4
     opts: noatime
     state: mounted
