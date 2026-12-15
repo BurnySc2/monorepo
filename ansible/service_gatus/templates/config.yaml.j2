@@ -6,6 +6,14 @@ storage:
   type: sqlite
   path: /data/db.sqlite
 endpoints:
+  - name: tts
+    url: https://tts.{{ secrets.MY_PUBLIC_DOMAIN }}
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+    client:
+      ignore-redirect: true
+      timeout: 10s
   - name: pinchflat
     url: https://{{ hostvars['prodesk']['pinchflat_subdomain'] }}.{{ secrets.MY_PRIVATE_DOMAIN }}
     interval: 60s
