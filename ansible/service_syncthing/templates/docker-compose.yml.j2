@@ -11,9 +11,6 @@ services:
     volumes:
       - ./config:/var/syncthing/config
       - ./data1:/data1
-{% if inventory_hostname == 'prodesk' %}
-      - /media/ssd480:/data2
-{% endif %}
     environment:
       - PUID={{ USER_ID.stdout }}
       - PGID={{ GROUP_ID.stdout }}
@@ -24,7 +21,6 @@ services:
       - pangolin.public-resources.syncthing_{{ inventory_hostname }}.full-domain={{ syncthing_subdomain }}.{{ secrets.MY_PRIVATE_DOMAIN }}
       - pangolin.public-resources.syncthing_{{ inventory_hostname }}.protocol=http
       - pangolin.public-resources.syncthing_{{ inventory_hostname }}.auth.sso-enabled=true
-      - pangolin.public-resources.syncthing_{{ inventory_hostname }}.targets[0].site=local
       - pangolin.public-resources.syncthing_{{ inventory_hostname }}.targets[0].method=http
       - pangolin.public-resources.syncthing_{{ inventory_hostname }}.targets[0].hostname=syncthing
       - pangolin.public-resources.syncthing_{{ inventory_hostname }}.targets[0].port={{ APPLICATION_PORT }}
