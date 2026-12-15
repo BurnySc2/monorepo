@@ -206,9 +206,6 @@ services:
 networks:
   fastapi_dev:
     driver: bridge
-  # '{{ secrets.TRAEFIK_NETWORK }}':
-  #   name: '{{ secrets.TRAEFIK_NETWORK }}'
-  #   external: true
   pangolin_newt:
     external: true
 volumes:
