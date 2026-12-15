@@ -44,8 +44,8 @@
   ansible.builtin.file:
     path: '{{ item }}'
     state: directory
-    owner: '{{ USER_ID.stdout }}'
-    group: '{{ GROUP_ID.stdout }}'
+    owner: '10001'
+    group: '10001'
     mode: '0750'
   loop:
     - /home/{{ rustfs_username }}/data
