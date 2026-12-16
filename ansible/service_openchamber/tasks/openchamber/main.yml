@@ -5,7 +5,9 @@
       - openchamber_username is defined
       - openchamber_subdomain is defined
       - openchamber_port is defined
-    fail_msg: Missing inventory/host_vars for openchamber_username, openchamber_subdomain, openchamber_port
+      - openchamber_git_user_name is defined
+      - openchamber_git_user_email is defined
+    fail_msg: Missing inventory/host_vars for openchamber_username, openchamber_subdomain, openchamber_port, openchamber_git_user_name, openchamber_git_user_email
 
 - name: Ensure A record exists
   ansible.builtin.include_tasks: ../../../setup_cloudflare_a_record.yml
@@ -37,7 +39,31 @@
     - data/opencode/state
     - data/opencode/config
     - data/ssh
+    - data/gitconfig
     - workspaces
+
+- name: Set git global identity in persistent gitconfig file
+  community.general.git_config:
+    name: "{{ item.name }}"
+    scope: file
+    file: /home/{{ openchamber_username }}/data/gitconfig/gitconfig
+    value: "{{ item.value }}"
+  loop:
+    - name: user.name
+      value: "{{ openchamber_git_user_name }}"
+    - name: user.email
+      value: "{{ openchamber_git_user_email }}"
+
+- name: Check gitconfig file exists
+  ansible.builtin.stat:
+    path: /home/{{ openchamber_username }}/data/gitconfig/gitconfig
+  register: openchamber_gitconfig
+
+- name: Ensure gitconfig file permissions
+  ansible.builtin.file:
+    path: /home/{{ openchamber_username }}/data/gitconfig/gitconfig
+    mode: '0644'
+  when: openchamber_gitconfig.stat.exists
 
 - name: Create RSA key pair if missing
   ansible.builtin.command:

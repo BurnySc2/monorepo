@@ -22,8 +22,10 @@ services:
       - ./data/opencode/config:/home/openchamber/.config/opencode
       - ./data/ssh:/home/openchamber/.ssh
       - ./workspaces:/home/openchamber/workspaces
+      - ./data/gitconfig:/home/openchamber/gitconfig
     environment:
       - OPENCHAMBER_UI_PASSWORD={{ secrets.OPENCHAMBER.UI_PASSWORD }}
+      - GIT_CONFIG_GLOBAL=/home/openchamber/gitconfig/gitconfig
     networks:
       - pangolin_newt
     labels:

@@ -10,6 +10,8 @@ pinchflat_port: 8945
 openchamber_username: openchamber2
 openchamber_subdomain: openchamber
 openchamber_port: 3000
+openchamber_git_user_name: burnysc2
+openchamber_git_user_email: gamingburny@gmail.com
 syncthing_subdomain: sync1
 comfyui_username: comfyui
 comfyui_subdomain: comfyui
