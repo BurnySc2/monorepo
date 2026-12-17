@@ -13,7 +13,6 @@ services:
       - pangolin.public-resources.stirling.full-domain={{ SUBDOMAIN }}.{{ secrets.MY_PUBLIC_DOMAIN }}
       - pangolin.public-resources.stirling.protocol=http
       - pangolin.public-resources.stirling.auth.sso-enabled=false
-      - pangolin.public-resources.stirling.targets[0].site=local
       - pangolin.public-resources.stirling.targets[0].method=http
       - pangolin.public-resources.stirling.targets[0].hostname=stirling-pdf
       - pangolin.public-resources.stirling.targets[0].port={{ APPLICATION_PORT }}
