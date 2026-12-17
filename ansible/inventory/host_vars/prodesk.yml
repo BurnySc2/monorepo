@@ -13,6 +13,9 @@ openchamber_port: 3000
 openchamber_git_user_name: burnysc2
 openchamber_git_user_email: gamingburny@gmail.com
 syncthing_subdomain: sync1
+stirling_username: pdf
+stirling_subdomain: pdf
+stirling_port: 8080
 comfyui_username: comfyui
 comfyui_subdomain: comfyui
 comfyui_port: 8188

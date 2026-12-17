@@ -36,9 +36,6 @@ excalidraw_port: 80
 navidrome_username: catjam
 navidrome_subdomain: catjam
 navidrome_port: 4533
-stirling_username: pdf
-stirling_subdomain: pdf
-stirling_port: 8080
 mirotalk_username: mirotalk
 mirotalk_subdomain: zoom
 mirotalk_port: 3000
